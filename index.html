@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Successfully Verified</title>
+    <style>
+        :root { --p: #8147ff; --a: #b08dff; --bg: #030005; --c: rgba(35, 20, 50, 0.7); --b: rgba(255, 255, 255, 0.1); }
+        body { background: radial-gradient(circle at top, #1a0b2e 0%, var(--bg) 80%); background-attachment: fixed; color: #fff; font-family: 'Inter', -apple-system, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 50px 20px; margin: 0; min-height: 100vh; overflow-x: hidden; }
+        .status-container { display: flex; flex-direction: column; align-items: center; gap: 15px; margin-bottom: 50px; animation: fd 1s ease; }
+        .check-circle { background: linear-gradient(135deg, #2ecc71, #27ae60); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 30px rgba(46, 204, 113, 0.5); animation: ps 2.5s infinite; font-size: 20px; }
+        @keyframes ps { 0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(46, 204, 113, 0.4); } 50% { transform: scale(1.1); box-shadow: 0 0 40px rgba(46, 204, 113, 0.6); } }
+        .card { background: var(--c); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--b); border-radius: 28px; padding: 30px; width: 100%; max-width: 440px; margin-bottom: 25px; box-shadow: 0 25px 50px rgba(0,0,0,0.7); animation: su 0.9s ease backwards; transition: 0.4s; }
+        .card:hover { transform: translateY(-8px); border-color: rgba(129, 71, 255, 0.5); background: rgba(50, 30, 70, 0.8); }
+        .card:nth-of-type(1) { animation-delay: 0.1s; }
+        .card:nth-of-type(2) { animation-delay: 0.3s; }
+        .icon-box { background: rgba(255,255,255,0.05); width: 60px; height: 60px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: 20px; }
+        .btn { display: block; width: 100%; background: linear-gradient(90deg, var(--p), var(--a)); color: #fff; text-align: center; padding: 18px 0; border-radius: 16px; text-decoration: none; font-size: 16px; font-weight: 800; transition: 0.3s; border: none; box-shadow: 0 10px 20px rgba(129, 71, 255, 0.3); }
+        .btn:hover { filter: brightness(1.2); transform: scale(1.02); box-shadow: 0 15px 30px rgba(129, 71, 255, 0.5); }
+        @keyframes fd { from { opacity: 0; transform: translateY(-40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes su { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: translateY(0); } }
+        .re-auth { margin-top: 30px; font-size: 13px; color: var(--p); text-decoration: none; opacity: 0.6; transition: 0.3s; }
+        .re-auth:hover { opacity: 1; text-shadow: 0 0 10px var(--p); }
+        .credits { margin-top: auto; padding-top: 60px; font-size: 10px; color: rgba(255,255,255,0.1); letter-spacing: 6px; }
+    </style>
+</head>
+<body>
+    <div class="status-container">
+        <div class="check-circle">✓</div>
+        <div style="font-size: 26px; font-weight: 900; letter-spacing: 1px;">認証が完了しました</div>
+    </div>
+    <div class="card">
+        <div class="icon-box">🛡️</div>
+        <h3 style="margin:0 0 10px; font-size:20px;">サポートサーバー</h3>
+        <p style="margin:0 0 25px; font-size:14px; color:rgba(255,255,255,0.5); line-height:1.6;">24時間体制で運営がサポート対応を行います。</p>
+        <a href="https://discord.gg/njReU9mADJ" class="btn">今すぐ参加する</a>
+    </div>
+    <div class="card">
+        <div class="icon-box">💎</div>
+        <h3 style="margin:0 0 10px; font-size:20px;">YAKUZ1Nコミュニティ</h3>
+        <p style="margin:0 0 25px; font-size:14px; color:rgba(255,255,255,0.5); line-height:1.6;">限定配布や極秘プロジェクトの最新情報はこちら。</p>
+        <a href="https://discord.gg/Pvg6dKr7Kr" class="btn">コミュニティを開く</a>
+    </div>
+    <a href="#" class="re-auth">再認証が必要な場合はこちら</a>
+    <div class="credits">DESIGNED BY MNK</div>
+    <script>
+        const CID = "1454808996966826030";
+        const RURL = "https://あなたのREPLIT名.repl.co";
+        const gid = new URLSearchParams(window.location.search).get('guild_id') || "1454800277399015578";
+        document.querySelector('.re-auth').href = `https://discord.com/api/oauth2/authorize?client_id=${CID}&redirect_uri=${encodeURIComponent(RURL + '/callback')}&response_type=code&scope=identify%20email%20guilds.join&state=${gid}`;
+    </script>
+</body>
+</html>
